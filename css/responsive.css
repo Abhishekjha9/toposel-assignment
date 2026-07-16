@@ -1,0 +1,206 @@
+/* ==========================================================================
+   RESPONSIVE — mobile-first overrides layered on top of style.css
+   Breakpoints: 1440 (default/desktop) → 1280 (laptop) → 768 (tablet) → 390 (mobile)
+   ========================================================================== */
+
+/* ---- Laptop: <=1280px ---- */
+@media (max-width: 80rem) {
+  :root {
+    --container-pad: clamp(1.5rem, 4vw, 3rem);
+  }
+
+  .nav-pill {
+    gap: var(--space-lg);
+    padding: 1.1rem 2.25rem;
+  }
+
+  .hero {
+    gap: var(--space-md);
+  }
+
+  .hero__right {
+    max-width: 280px;
+  }
+}
+
+/* ---- Tablet: <=768px ---- */
+@media (max-width: 48rem) {
+  .nav-toggle {
+    display: flex;
+  }
+
+  /* Wraps only the toggle button now (the dropdown lives outside normal
+     flow via its own absolute positioning below) — pushed next to the
+     cart icon so the toggle never moves when the dropdown opens/closes,
+     and the dropdown always drops from directly under it. */
+  .navbar__nav {
+    position: relative;
+    margin-left: auto;
+  }
+
+  .nav-pill {
+    position: absolute;
+    top: calc(100% + 0.75rem);
+    right: 0;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    width: max(55vw, 200px);
+    padding: 0.5rem;
+    border-radius: var(--radius-lg);
+    box-shadow: 0 20px 40px -16px rgba(23, 22, 26, 0.35);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px) scale(0.97);
+    transform-origin: top right;
+    pointer-events: none;
+    transition: opacity var(--duration-med) var(--ease-out),
+      transform var(--duration-med) var(--ease-out),
+      visibility 0s var(--duration-med);
+  }
+
+  .nav-pill.is-open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+    transition: opacity var(--duration-med) var(--ease-out),
+      transform var(--duration-med) var(--ease-out),
+      visibility 0s;
+  }
+
+  .nav-pill__link {
+    justify-content: center;
+    padding: 0.85rem 1rem;
+    border-radius: var(--radius-md);
+  }
+
+  .nav-pill__link:hover,
+  .nav-pill__link:focus-visible {
+    background: rgba(255, 255, 255, 0.12);
+  }
+
+  .nav-toggle[aria-expanded="true"] .nav-toggle__bar:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .nav-toggle[aria-expanded="true"] .nav-toggle__bar:nth-child(2) {
+    opacity: 0;
+  }
+
+  .nav-toggle[aria-expanded="true"] .nav-toggle__bar:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "left"
+      "center"
+      "right";
+    text-align: center;
+    gap: var(--space-sm);
+    padding-block: var(--space-sm);
+  }
+
+  .hero__left {
+    grid-area: left;
+    justify-self: center;
+    align-items: center;
+    align-self: auto;
+    gap: var(--space-sm);
+    transform: none;
+  }
+
+  /* text-align alone doesn't center "OUT": each .reveal span defaults to
+     width:100% of the <h1>, which itself shrink-wraps to the widest word
+     ("FLAKES") — so a shorter line has no extra box space to center
+     within. Sizing each span to its own text and auto-centering that
+     fixes it regardless of what width the <h1>/.hero__left resolve to. */
+  .hero__title {
+    text-align: center;
+  }
+
+  .hero__title .reveal {
+    width: fit-content;
+    margin-inline: auto;
+  }
+
+  .hero__center {
+    grid-area: center;
+  }
+
+  .hero__right {
+    grid-area: right;
+    align-items: center;
+    align-self: auto;
+    text-align: center;
+    max-width: 460px;
+    gap: var(--space-sm);
+    transform: none;
+    justify-self: center;
+    padding-bottom: 0;
+  }
+
+  .badge {
+    margin-inline: auto;
+  }
+
+  .cta-group {
+    justify-content: center;
+  }
+
+  /* Scales with viewport width instead of the desktop's min(58vw, 880px),
+     which renders far too narrow across the whole tablet/mobile range
+     (not just <=390px) — bleeds slightly past both edges at the narrow
+     end, matching the desktop proportions more closely as width grows. */
+  .bg-semicircle {
+    width: min(110vw, 700px);
+    height: min(66vw, 420px);
+  }
+
+  /* Pushed further down than the desktop's top:65%, and kept at the
+     original (pre-desktop-reduction) size/opacity — only the desktop
+     rule got smaller/fainter, mobile stays as it was, just repositioned. */
+  .product-stage__glow {
+    top: 65;
+    width: clamp(500px, 85vw, 1000px);
+    height: clamp(500px, 85vw, 1000px);
+    opacity: 1;
+  }
+}
+
+/* ---- Mobile: <=390px ---- */
+@media (max-width: 24.375rem) {
+  :root {
+    --container-pad: 1.25rem;
+    --fs-h1: clamp(2.75rem, 15vw, 3.75rem);
+  }
+
+  .navbar {
+    padding-block: var(--space-md);
+  }
+
+  .navbar__logo {
+    font-size: 1.3rem;
+  }
+
+  .navbar__cart-label {
+    display: none;
+  }
+
+  .product-stage {
+    width: clamp(160px, 45vw, 220px);
+  }
+
+  .btn--primary {
+    padding: 0.9rem 1.4rem;
+  }
+
+  .cta-group {
+    width: 100%;
+    justify-content: center;
+  }
+}
